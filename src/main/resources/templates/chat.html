@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandemic Crisis Assistant</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, rgb(102, 136, 135) 30%, rgba(254, 250, 242, 0) 100%), url('./img/grid-pattern.png');
+            background-color: #114351;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        
+        .chat-container {
+            background: linear-gradient(to right, rgb(6, 152, 147) 30%, rgba(254, 250, 242, 0) 100%), url('./img/grid-pattern.png');
+            background-color: #2c1151;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 18px;
+            max-width: 80%;
+        }
+        
+        .bot-message {
+            background-color: #e3f2fd;
+            border-bottom-left-radius: 5px;
+            align-self: flex-start;
+        }
+        
+        .user-message {
+            background-color: #2c3e50;
+            color: white;
+            border-bottom-right-radius: 5px;
+            margin-left: auto;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-top: 1px solid #ddd;
+        }
+        
+        .option-btn {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: none;
+            background-color: #3498db;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .option-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .emergency-btn {
+            background-color: #e74c3c;
+        }
+        
+        .emergency-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        .input-area {
+            display: flex;
+            padding: 15px;
+            background-color: white;
+            border-top: 1px solid #ddd;
+        }
+        
+        #user-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+        
+        #send-btn {
+            margin-left: 10px;
+            padding: 10px 20px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .message {
+                max-width: 90%;
+            }
+            
+            .options-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pandemic Crisis Assistant</h1>
+        </header>
+        
+        <div class="chat-container">
+            <div class="chat-messages" id="chat-messages">
+                <!-- Messages will appear here -->
+            </div>
+            
+            <div class="options-container" id="options-container">
+                <!-- Options will appear here -->
+            </div>
+            
+            <div class="input-area">
+                <input type="text" id="user-input" placeholder="Type your message here...">
+                <button id="send-btn">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Database of responses
+        const responseData = {
+            greetings: {
+                responses: ["Hello! I'm your Pandemic Crisis Assistant. How can I help you today?", 
+                          "Hi there! How can I assist you during this difficult time?"],
+                options: ["Medical help", "Food supplies", "Shelter", "NGO contacts"]
+            },
+            medical: {
+                responses: ["For medical emergencies, please call your local emergency number immediately. I can help you find:", 
+                          "Medical assistance is available. What do you need help with?"],
+                options: ["Find hospitals", "Oxygen suppliers", "Ambulance services", "Medicines"]
+            },
+            food: {
+                responses: ["Food assistance is available through these organizations:", 
+                          "Here are food distribution centers in your area:"],
+                options: ["Government food programs", "NGO food banks", "Community kitchens"]
+            },
+            shelter: {
+                responses: ["Shelter assistance is available. Here are some options:", 
+                          "For temporary housing during the pandemic, consider these:"],
+                options: ["Quarantine centers", "Temporary shelters", "NGO housing programs"]
+            },
+            ngo: {
+                responses: ["I can connect you with NGOs providing pandemic relief. What type of assistance do you need?", 
+                          "Here are verified NGOs in your area:"],
+                options: ["Medical NGOs", "Food distribution NGOs", "Shelter NGOs", "Volunteer opportunities"]
+            },
+            default: {
+                responses: ["I'm here to help with pandemic-related issues. You can ask about:", 
+                          "How can I assist you today? Here are some options:"],
+                options: ["Medical help", "Food supplies", "Shelter", "NGO contacts", "Emergency numbers"]
+            },
+            emergency: {
+                responses: ["🚨 Emergency contacts:", 
+                          "For immediate assistance, please contact:"],
+                options: ["Call ambulance (108/102)", "Women's helpline (181)", "Child helpline (1098)"]
+            }
+        };
+
+        // DOM elements
+        const chatMessages = document.getElementById('chat-messages');
+        const optionsContainer = document.getElementById('options-container');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+
+        // Current state
+        let currentCategory = 'greetings';
+        let messageIndex = 0;
+
+        // Initialize chat
+        function initChat() {
+            displayBotMessage(responseData.greetings.responses[0]);
+            displayOptions(responseData.greetings.options);
+        }
+
+        // Display bot message
+        function displayBotMessage(message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message', 'bot-message');
+            messageDiv.textContent = message;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Display user message
+        function displayUserMessage(message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message', 'user-message');
+            messageDiv.textContent = message;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Display options
+        function displayOptions(options) {
+            optionsContainer.innerHTML = '';
+            
+            options.forEach(option => {
+                const optionBtn = document.createElement('button');
+                optionBtn.classList.add('option-btn');
+                
+                // Add emergency class if option contains emergency keywords
+                if (option.includes('Emergency') || option.includes('ambulance') || 
+                    option.includes('helpline') || option.includes('108') || option.includes('102')) {
+                    optionBtn.classList.add('emergency-btn');
+                }
+                
+                optionBtn.textContent = option;
+                optionBtn.addEventListener('click', function() {
+                    handleOptionSelect(option);
+                });
+                
+                optionsContainer.appendChild(optionBtn);
+            });
+        }
+
+        // Handle option selection
+        function handleOptionSelect(option) {
+            displayUserMessage(option);
+            
+            // Determine next category based on option
+            if (option === "Medical help" || 
+                option.includes("hospitals") || 
+                option.includes("Oxygen") || 
+                option.includes("Ambulance") || 
+                option.includes("Medicines")) {
+                currentCategory = 'medical';
+            } 
+            else if (option === "Food supplies" || 
+                    option.includes("food") || 
+                    option.includes("ration") || 
+                    option.includes("kitchen")) {
+                currentCategory = 'food';
+            } 
+            else if (option === "Shelter" || 
+                    option.includes("Quarantine") || 
+                    option.includes("Temporary") || 
+                    option.includes("housing")) {
+                currentCategory = 'shelter';
+            } 
+            else if (option === "NGO contacts" || 
+                    option.includes("NGO") || 
+                    option.includes("Volunteer")) {
+                currentCategory = 'ngo';
+            } 
+            else if (option.includes("Emergency") || 
+                    option.includes("ambulance") || 
+                    option.includes("helpline")) {
+                currentCategory = 'emergency';
+            } 
+            else {
+                currentCategory = 'default';
+            }
+            
+            // Alternate between response messages
+            messageIndex = (messageIndex + 1) % 2;
+            
+            setTimeout(() => {
+                displayBotMessage(responseData[currentCategory].responses[messageIndex]);
+                displayOptions(responseData[currentCategory].options);
+            }, 500);
+        }
+
+        // Handle user input
+        function handleUserInput() {
+            const message = userInput.value.trim();
+            if (message !== '') {
+                displayUserMessage(message);
+                userInput.value = '';
+                
+                // Process input
+                setTimeout(() => {
+                    // Simple keyword matching
+                    if (message.toLowerCase().includes('medical') || 
+                        message.toLowerCase().includes('hospital') || 
+                        message.toLowerCase().includes('oxygen') || 
+                        message.toLowerCase().includes('ambulance') || 
+                        message.toLowerCase().includes('medicine')) {
+                        currentCategory = 'medical';
+                    } 
+                    else if (message.toLowerCase().includes('food') || 
+                            message.toLowerCase().includes('ration') || 
+                            message.toLowerCase().includes('hungry') || 
+                            message.toLowerCase().includes('kitchen')) {
+                        currentCategory = 'food';
+                    } 
+                    else if (message.toLowerCase().includes('shelter') || 
+                            message.toLowerCase().includes('home') || 
+                            message.toLowerCase().includes('quarantine') || 
+                            message.toLowerCase().includes('housing')) {
+                        currentCategory = 'shelter';
+                    } 
+                    else if (message.toLowerCase().includes('ngo') || 
+                            message.toLowerCase().includes('volunteer') || 
+                            message.toLowerCase().includes('organization')) {
+                        currentCategory = 'ngo';
+                    } 
+                    else if (message.toLowerCase().includes('emergency') || 
+                            message.toLowerCase().includes('ambulance') || 
+                            message.toLowerCase().includes('helpline') || 
+                            message.toLowerCase().includes('108') || 
+                            message.toLowerCase().includes('102')) {
+                        currentCategory = 'emergency';
+                    } 
+                    else {
+                        currentCategory = 'default';
+                    }
+                    
+                    messageIndex = (messageIndex + 1) % 2;
+                    displayBotMessage(responseData[currentCategory].responses[messageIndex]);
+                    displayOptions(responseData[currentCategory].options);
+                }, 500);
+            }
+        }
+
+        // Event listeners
+        sendBtn.addEventListener('click', handleUserInput);
+        userInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                handleUserInput();
+            }
+        });
+
+        // Initialize the chat
+        window.onload = initChat;
+    </script>
+</body>
+</html>

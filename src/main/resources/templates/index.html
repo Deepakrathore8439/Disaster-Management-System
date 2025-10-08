@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Management System</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap'); /*##poppins */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap'); /*mossanaat */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Roboto", sans-serif;
+}
+:root{
+    --bg-color: #191f36;
+    --snd-bg-color:#262B40;
+    --text-color: #fff;
+    --main--color: #1579c5;
+}
+body{
+    width: 100%;
+    height: 100vh;
+    background-color:var(--bg-color);
+   
+}
+
+#sticky-header {
+    position: sticky;
+    top: 0;
+    background-color:var(--bg-color);
+    padding: 10px;
+     z-index: 4;  
+	 
+}
+
+header{
+    width: 100%;
+    height: 60px;
+    background: linear-gradient(to right, rgb(102, 136, 135) 30%, rgba(254, 250, 242, 0) 100%), url('./img/grid-pattern.png');
+    display: flex;
+    align-items: center;
+    /* border: 2px solid green; */
+    
+}
+
+nav{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+    margin: 0 auto;   
+     
+     /* border: 2px solid green; */
+}
+h1{
+    font-size: 32px;
+    color: black;   
+}
+
+h1 img{
+    width: 60px;
+    height: 60px;
+    background: transparent;
+}
+
+.nav-link li{
+    display: inline-block;
+    list-style: none;
+    margin: 0 16px;
+    /* border: 2px solid blue; */ 
+}
+.nav-link li a {
+    text-decoration: none;
+    font-size: 20px;
+    color: rgb(0, 0, 0);
+    font-family: "Roboto", sans-serif;
+    font-weight: 600;
+    /* border: 2px solid rgb(251, 85, 165); */  
+}
+ .nav-link li a:hover{
+    color: navy;
+    border-radius: 25px solid #0F52BA;
+ } 
+/* ############## button which type radious ########## */
+button{
+    padding: 8px 12px;
+    border-radius: 20px;
+    background:transparent;
+    /* color: rgb(220, 196, 196); */
+    margin-left: 6px;
+    font-size: 16px;
+    border: none;
+}
+button:hover{
+     color: black; 
+     background-color: rgb(247, 247, 245); 
+    border-bottom: 4px solid #0F52BA;
+}
+.nav-btn{
+    display: flex;
+    align-items: center;
+   
+}
+
+.nav-btn a{
+    color: blue;
+}
+.nav-btn button a{
+    font-size: 18px;
+    text-decoration: none;
+    font-weight: 700;
+}
+.npo-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 5%;
+    
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+   
+    margin: 0;
+    background: linear-gradient(to right, rgb(102, 136, 135) 40%, rgba(254, 250, 242, 0) 100%), url('./img/grid-pattern.png');
+    background-size: cover;
+}
+.npo-content h1{
+    margin-bottom: 3rem;
+}
+
+.npo-content{
+
+    width: 47%;
+    font-family: 'Poppins', sans-serif;
+    transition: .5 ease;
+}
+
+.npo-content:hover {
+    transform: scale(1.02);
+}
+
+.npo-content h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #2c2c2c;
+    /* border: 2px solid blue; */
+
+}
+
+.npo-content p {
+    font-size: 1.2rem;
+    color: #232121;
+    margin: 15px 0;
+    /* background-color: #f46d84; */
+    border-radius: 22px;
+   
+}
+.npo-content p:hover{
+    /* background-color: #ffee48; */
+    background: linear-gradient(to right, rgb(102, 136, 105) 40%, rgba(184, 128, 16, .5) 100%), url('./img/grid-pattern.png');
+    cursor: pointer;
+    color: black;
+    border-radius: 1px solid blue;
+    box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.7);
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: #ff6b57;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 5px;
+}
+
+.npo-image {
+    width: 50%;
+    position: relative;
+    border-radius: 30px;
+    
+}
+
+.npo-image img {
+    width: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+/* ############################  scrolling iamge ################ */
+
+#our-mission {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height:90vh;
+    margin: 0;
+    padding: 40px 0;
+    
+    background: linear-gradient(to right, rgba(62, 113, 115, 0.7) 40%, rgba(184, 128, 16, .5) 100%), url('./img/grid-pattern.png');
+    
+    box-shadow: 0 4px 8px rgba(202, 197, 197, 0.2);
+}
+
+.text-box {
+    /* background-color: #0084a9;  Dark blue box */ 
+    color: rgb(7, 4, 4);
+    padding: 70px;
+    padding-top: 2px;
+    border-radius: 15px;
+    width: 60%;
+    text-align: center;
+    top: 90px;
+}
+
+.text-box h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.text-box p {
+    font-size: 1.1rem;
+    line-height: 1.5rem;
+    font-family: "Roboto", sans-serif;
+    font-weight: 400;   
+}
+
+.text-box p:hover{
+    background: linear-gradient(to right, rgb(102, 136, 105) 40%, rgba(184, 128, 16, .5) 100%), url('./img/grid-pattern.png');
+    box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.7) ;
+    border-radius: 22px;
+}
+
+.image-box {
+    width: 50%;
+    height: 70%;
+    margin-left: 40px;
+}
+
+.image-box img {
+    width: 100%;
+    border-radius: 15px;
+}
+#problem-solve{
+    width: 100%;
+    height: 145vh;
+    margin: 0;
+    padding: 30px 0;
+    /* box-shadow: -1 -4px -8px rgba(202, 197, 197, 0.919); */
+    /* border: 3px solid blue; */
+    background-color: var(--snd-bg-color);
+}
+#problem-solve h1{
+    font-size: 40px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    /* font-variant: inherit; */
+    /* border: 5px solid green; */
+}
+
+.problems-section {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+.problem-box {
+    flex: 0.5;
+    /* background-color: rgb(209, 166, 166); */
+    color: black;
+    padding: 20px;
+    padding-top: 5%;
+    border-radius: 10px;
+
+    font-weight: bold;
+    font-size: 30px;
+    text-align: center;
+    background-color: #e39b81eb;
+}
+.problem-card {
+    flex: 1;
+    background-color: #B5A8D5;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    overflow: hidden;
+    height: 40vh;
+    border-radius: 2rem;
+    transition: .5s ease;
+}
+.problem-card:hover{
+    border-color: var(--main--color);
+     transform: scale(1.07);
+    box-shadow: 2px 2px 2px 2px var(--main--color);
+}
+
+
+.problem-card img {
+    width: 100%;
+    height: 35vh;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+.problem-card p {
+    font-weight: bold;
+    padding: 10px;
+    font-size: 1.2rem;
+}
+.small-section {
+    flex: 0.5;
+}
+
+/* @@@@@@@@@@@@@@@@@@@@@ impact section @@@@@@@@@@@@@@@@@ */
+  #impct-section-wi{
+    width:100%;
+    height: 100vh;
+    margin: 0;
+  
+    font-family: 'Poppins', sans-serif;
+    /* border: 3px sol green; */
+    position: relative;
+
+}
+
+.impact-section {
+    text-align: center;
+    padding-bottom: 60px;
+    background: linear-gradient(to right, rgba(62, 113, 115, 0.7) 40%, rgba(184, 128, 16, .5) 100%), url('./img/grid-pattern.png');
+    width: 100%;
+    margin: 0;
+    
+    height: 100vh;
+}
+/* .impact-header {
+    font-size: 40px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+}
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    text-align: center;
+    padding: 20px;
+}
+.impact-box{
+    background-color: #eeae77;
+    padding: 20px;
+    border-radius: 10px;
+    font-size: 32px;
+    font-weight: bold;
+}
+.impact-box p {
+    font-size: 18px;
+    margin-top: 5px;
+    color:#703807
+} */
+
+.footer {
+    background: linear-gradient(to right, #004d99, #dbe4e8); /* Blue gradient */
+    color: white;
+    text-align: center;
+    padding-top: 90%;
+    padding: 30px 20px;
+    width: 100%;
+}
+
+/* Footer Container */
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.footer-logo img {
+    width: 150px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.footer-logo a {
+    display: inline-block;
+}
+
+.footer-logo img:hover {
+    transform: scale(1.1);
+}
+.footer-links {
+    margin: 15px 0;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #ffcc00;
+}
+
+/* Social Media Icons */
+.footer-social {
+    margin: 15px 0;
+}
+
+.footer-social a {
+    display: inline-block;
+    margin: 0 10px;
+}
+
+.footer-social img {
+    width: 30px;
+    transition: transform 0.3s;
+}
+
+.footer-social img:hover {
+    transform: scale(1.2);
+}
+
+/* Copyright */
+.footer-bottom {
+    margin-top: 10px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .footer-links {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .footer-links a {
+        margin: 5px 0;
+    }
+}
+
+
+.portfolio-container{
+    display: grid;
+    
+    height:85vh;
+    width: 90%;
+    position: absolute;
+    left: 60px;
+    top: 70px;
+    grid-template-columns: repeat(3,1fr);
+    gap: 2.5rem;
+    text-align: center;
+
+}
+
+.portfolio-box{
+    position: relative;
+    border-radius: 2rem;
+    box-shadow: 0 0 1rem var(--bg-color);
+    overflow: hidden;
+    display: flex;
+    
+}
+
+.portfolio-box img{
+    width: 100%;
+    opacity: 0.7;
+    height: 50vh;
+    transition: .5s ease;
+    
+}
+
+.portfolio-box:hover img{
+    transform: scale(1.1);
+}
+
+.portfolio-layer{
+  position:absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(0,0,0,0.1),var(--main--color));
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+
+  padding: 0 4rem;
+  transform: translateY(100%);
+  transition: .5s ease;
+}
+
+.portfolio-box:hover .portfolio-layer{
+
+    transform: translateY(0);
+}
+
+.portfolio-layer h4{
+    font-size: 2rem;
+    color: darkblue;
+    text-shadow: 2px 2px 1px black;
+}
+
+.portfolio-layer p{
+    font-size: 1.6rem;
+
+}
+
+.portfolio-layer i{
+    font-size: 2rem;
+    color: red;
+}
+
+.impact-header h1{
+    font-size: 2rem;
+    display: block;
+    position: absolute;
+    top: 20px;
+    justify-content: center;
+    left: 40%;
+}
+
+
+
+.slider {
+    width: 600px;
+    height: 400px;
+    overflow: hidden;
+    position: relative;
+    margin: auto;
+  }
+  .slides {
+    display: flex;
+    width: 500%;
+    animation: slide 15s infinite;
+  }
+  .slide {
+    width: 20%;
+  }
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @keyframes slide {
+    0%, 15% { transform: translateX(0); }
+    20%, 35% { transform: translateX(-20%); }
+    40%, 55% { transform: translateX(-40%); }
+    60%, 75% { transform: translateX(-60%); }
+    80%, 95% { transform: translateX(-80%); }
+    100% { transform: translateX(0); }
+  }
+
+  .nav-logo img{
+                width: 30px;
+                height: 30px;
+                margin: 5px;
+                padding: 0;
+                display: block;
+                position: absolute;
+                left: 20px;
+                top: 20px;
+  }
+  
+  .marquee-container {
+             width: 100%;
+             overflow: hidden;
+             
+             font-weight: 900;
+             padding: 10px 0;
+             white-space: nowrap;
+         }
+         
+         .marquee-content {
+             display: inline-block;
+             padding-left: 100%;
+             animation: marquee 30s linear infinite;
+             color: white;
+         }
+         
+         @keyframes marquee {
+             0% {
+                 transform: translateX(0);
+             }
+             100% {
+                 transform: translateX(-100%);
+             }
+         }
+
+
+</style>
+
+
+</head> 
+<body>
+    <section id="sticky-header">
+        <header>
+            <nav>
+				<div class="nav-logo"><img src="/images/titan.jpg" alt="lol"></div>
+           <div class="nav-link nav-btn ">
+            <ul >
+                <li><a href="#Home">Home</a></li>
+                <li><a href="/initiative">Initiatives</a>
+                <li><a href="/impact">Impact</a></li>
+                <li><a href="/inventory">Inventory</a></li>
+                <li><a href="/guideline">Guidelines</a></li>
+                <li><a href="/post">Community Post</a></li>
+				<li><a href="/chat">Helpdesk</a></li>
+								
+               
+            </ul>
+           </div>
+           <div class="nav-btn">
+            <button><a href="/login">Log in</a></button>
+            <button><a href="/register">Register</a></button>
+           </div>
+            </nav>
+        </header>
+		
+		
+		<div class="marquee-container">
+		        <div class="marquee-content">
+		            <h2>✨Sometimes it takes only one act of kindness and caring to change a person's life✨</h2>
+		            
+		        </div>
+		    </div>
+    </section> 
+
+
+
+<!-- ........................ AFTER HEADER STARTING......................... -->
+
+<section class="npo-section">
+    <div class="npo-content">
+        <h1>Disaster Management <br>System</h1>
+        <p>In times of disaster, hope fades, and survival becomes a struggle,Every donated piece carries love, resilience, and the promise of a new beginning, sustainability, and <br> Together, we can turn despair into dignity and rebuild lives with kindness.</p>
+        <a href="/login" class="cta-button">Get Involved</a>
+    </div>
+    <div class="npo-image">
+		<div class="slider">
+		           <div class="slides">
+		             <div class="slide"><img src="/images/d6.jpg" alt="Image 1"></div>
+		             <div class="slide"><img src="/images/d1.jpg" alt="Image 2"></div>
+		             <div class="slide"><img src="/images/d2.jpg" alt="Image 3"></div>
+		             <div class="slide"><img src="/images/d3.jpg" alt="Image 4"></div>
+		             <div class="slide"><img src="/images/d4.jpg" alt="Image 5"></div>
+		           </div>
+		         </div>
+    </div>
+</section>
+
+
+
+
+<!-- @@@@@@@@@@@@@@@ annother our  mission @@@@@@@@@@@@@@@@ -->
+<section id="our-mission">  
+    <div class="image-box">
+        <img style=" height:50vh;" src="/images/06.jpg" alt="Our Mission">
+    </div>
+    <div class="text-box">
+        <h1>Our Mission</h1>
+        <p>CDRCR is a sustainable clothing exchange that supports disaster-affected communities by redistributing donated clothes, reducing waste, and ensuring no one lacks basic necessities. We empower people as equal partners, fostering a circular economy where reused clothing builds resilience, promotes dignity, and protects the environment. Through collaboration and rapid response, we create lasting impact.</p>
+    </div>
+   
+</section>
+
+
+
+<section id="problem-solve">
+    <!-- <h1>Problems We are Solve</h1> -->
+    <div class="problems-section">
+        <div class="problem-box">Repurposed Material Based Livelihood</div>
+        <div class="problem-card">
+           <a href="#"><img src="/images/disaster-response-and-mitigation.webp" alt="Livelihood"></a>
+           <p>Disaster Response and Mitigation</p>
+        </div>
+        <div class="problem-card">
+           <a href="#"><img src="/images/environment.webp" alt="Cloth for Work"></a>
+           <p>Environment</p>
+        </div>
+        <div class="problem-card">
+           <a href="#"><img src="/images/education.webp" alt="Cloth Based Employment"></a>
+           <p>Education</p>
+        </div>
+     </div>
+ 
+    <div class="problems-section">
+       <div class="problem-box">WASH – Water, Sanitation, Health & Hygiene</div>
+       <div class="problem-card">
+          <a href="#"><img src="/images/water-problem.webp" alt="Water"></a>
+          <p>Water</p>
+       </div>
+       <div class="problem-card">
+          <a href="#"><img src="/images/sanitation.webp" alt="Sanitation"></a>
+          <p>Sanitation</p>
+       </div>
+       <div class="problem-card">
+          <a href="#"><img src="/images/health-and-hygiene.webp" alt="Health & Hygiene"></a>
+          <p>Health & Hygiene</p>
+       </div>
+    </div>
+ 
+    <div class="problems-section">
+       <div class="problem-box">Repurposed Material Based Livelihood</div>
+       <div class="problem-card">
+          <a href="#"><img src="/images/livelihood.webp" alt="Livelihood"></a>
+          <p>Livelihood</p>
+       </div>
+       <div class="problem-card">
+          <a href="#"><img src="/images/cloth-for-work.webp" alt="Cloth for Work"></a>
+          <p>Cloth for Work</p>
+       </div>
+       <div class="problem-card">
+          <a href="#"><img src="/images/cloth-based-employment.webp" alt="Cloth Based Employment"></a>
+          <p>Cloth Based Employment</p>
+       </div>
+    </div>
+ </section>
+ 
+<!-- ###################### impact section ########################## -->
+ <section id="impct-section-wi">
+     <div class="impact-section">
+        <div class="impact-header">
+            <H1>Our Social </H1></div>
+        <!-- <div class="impact-grid">
+            <div class="impact-box">
+                Millions
+                <p>Kgs of Material Handled</p>
+            </div>
+            <div class="impact-box">
+                31
+                <p>Presence in States / UT</p>
+            </div>
+            <div class="impact-box">
+                00 Millions
+                <p>Approx Lives touched through Circular disaster relief clothing work</p>
+            </div>
+            <div class="impact-box">
+                1.6 Millions
+                <p>Approx Persondays of work created</p>
+            </div>
+            <div class="impact-box">
+                1
+                <p>Total community development projects</p>
+            </div>
+            <div class="impact-box">
+                 Million
+                <p>Total Units of Quilts and Sitting mats</p>
+            </div>
+            <div class="impact-box">
+                9 Million
+                <p>Total Units of CDRC MY Pad</p>
+            </div> -->
+
+
+
+            <div class="portfolio-container">
+                <div class="portfolio-box">
+                                    <img src="/images/grenary.jpg" alt="">
+                                    <div class="portfolio-layer">
+                                                        <h4>Promoting Greenary</h4>
+                                                        <p>Planting more trees help to reduce pollution and balace the eco-system cycle .</p>
+                                                        <i class="fa-solid fa-up-right-from-square"></i>
+                                    </div>
+                </div>
+
+                <div class="portfolio-box">
+                                    <img src="/images/donations.jpg" alt="">
+                                    <div class="portfolio-layer">
+                                                        <h4>Donating Happiness</h4>
+                                                        <p>We came up with the idea Donating clothes serving Happiness.We are pleased to work and help the needy ones.</p>
+                                                        <i class="fa-solid fa-up-right-from-square"></i>
+                                    </div>
+                </div>
+
+                <div class="portfolio-box">
+                                    <img src="/images/infromation.jpg" alt="">
+                                    <div class="portfolio-layer">
+                                                        <h4>Providing Essential Information </h4>
+                                                        <p>Our website serve as a central hub for accurate and timely information about the pandemic including guidelines   </p>
+                                                        <i class="fa-solid fa-up-right-from-square"></i>
+                                    </div>
+                </div>
+
+                <div class="portfolio-box">
+                                    <img src="/images/smile.jpg" alt="">
+                                    <div class="portfolio-layer">
+                                                        <h4>Smiling Faces </h4>
+                                                        <p>Making people Happy through our work by donating clothes and helping them in calamities.  </p>
+                                                        <i class="fa-solid fa-up-right-from-square"></i>
+                                    </div>
+                </div>
+
+                <div class="portfolio-box">
+                                    <img src="/images/community.jpg" alt="">
+                                    <div class="portfolio-layer">
+                                                        <h4>Community Support</h4>
+                                                        <p>The Website connect individual with local resources, support groups and volunteer opportunities and helping those in need</p>
+                                                        <i class="fa-solid fa-up-right-from-square"></i>
+                                    </div>
+                </div>
+
+                <div class="portfolio-box">
+                                    <img src="/images/connecton.jpg" alt="">
+r5                                            <div class="portfolio-layer">
+                                                        <h4>Social Connection</h4>
+                                                        <p>The website provides a virtual gathering to communicate and update about the requirements of objective needs of needy ones during calamities . </p>
+                                                        <i class="fa-solid fa-up-right-from-square"></i>
+                                    </div>
+                </div>
+</div>
+
+
+        </div> 
+    </div>
+</section> 
+
+<!-- @@@@@@@@@@@@@@@@@@@@@@@@@@@ footer @@@@@@@@@@@@@@@@@@@@@@@@@@@@@ -->
+
+
+  <footer class="footer">
+        <div class="footer-container">
+            <!-- Clickable Logo -->
+            
+
+            <!-- Navigation Links -->
+            
+
+            <!-- Social Media Links -->
+            <div class="footer-social">
+                <a href="#" ><i class="fa-brands fa-facebook"> Facebook</i></a>
+                <a href="#" ><i class="fa-brands fa-instagram"> Instagram</i></a>
+               <a href="#"><i class="fa-brands fa-linkedin"> LinkedIn</i></a>
+               <a href="#"><i class="fa-brands fa-x-twitter"> Twitter</i></a>
+            
+            </div>
+
+            <!-- Copyright -->
+            <div class="footer-bottom">
+                <p>&copy; 2025 CDRCE. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

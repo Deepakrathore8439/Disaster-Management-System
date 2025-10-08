@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clothing Inventory Management</title>
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"> -->
+    <link rel="stylesheet" href="style.css">
+
+    
+    <style>
+                 .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            
+            font-weight: 900;
+            padding: 10px 0;
+            white-space: nowrap;
+        }
+        
+        .marquee-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 40s linear infinite;
+        }
+        
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+        
+        .HP{
+            color: red;
+            font-weight: 900;
+        }
+
+        .marquee-container:hover{
+            color: navy;
+        }
+
+        /* Base Styles */
+:root {
+                    --primary-color: #2a2a72;
+                    --secondary-color: #009ffd;
+                    --accent-color: #ff3c00;
+                    --light-bg: #f8f9fa;
+                    --text-color: #2c3e50;
+                }
+                
+                body {
+                    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+                    margin: 0;
+                    padding: 20px;
+                    background: linear-gradient(to right, rgb(102, 136, 135) 40%, rgba(132, 99, 33, 0) 100%), url('./img/grid-pattern.png');
+                    min-height: 100vh;
+                    color: var(--text-color);
+                    background-color: var(--primary-color);
+
+                }
+                
+                .container {
+                    max-width: 1200px;
+                    margin: 2rem auto;
+                    background: linear-gradient(to right, rgb(18, 199, 193) 30%, rgba(0, 0, 59, 0) 80%), url('./img/grid-pattern.png');
+                    padding: 2.5rem;
+                    box-shadow: 0 10px 30px rgba(131, 51, 51, 0.1);
+                    background-color: rgba(237, 162, 130, 0.921);
+                    backdrop-filter: blur(10px);
+                    border-radius: 20px;
+                    /* border: 2px solid black; */
+                    box-shadow: 1px 1px 1px 1px rgba(2, 29, 30, 0.2);
+                }
+                
+                h1 {
+                    text-align: center;
+                    color: var(--primary-color);
+                    font-size: 2.5rem;
+                    margin-bottom: 2rem;
+                    text-transform: uppercase;
+                    letter-spacing: 2px;
+                    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    
+                       
+                    
+                }
+
+               
+                
+                /* Form Styles */
+                .input-group {
+                    background: var(--light-bg);
+                    padding: 1rem;
+                    border-radius: 12px;
+                    margin-bottom: 3rem;
+                    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+                }
+                
+                .form-group {
+                    display: flex;
+                    gap: 1rem;
+                    flex-wrap: wrap;
+                    align-items: center;
+                }
+                
+                input, select {
+                    padding: 12px 18px;
+                    border: 2px solid #e0e0e0;
+                    border-radius: 8px;
+                    font-size: 1rem;
+                    transition: all 0.3s ease;
+                    background: white;
+                    width: 190px;
+                }
+                
+                input:focus, select:focus {
+                    border-color: var(--secondary-color);
+                    outline: none;
+                    box-shadow: 0 0 8px rgba(0, 159, 253, 0.2);
+                }
+                
+                input[type="number"] {
+                    -moz-appearance: textfield;
+                }
+                
+                input::-webkit-outer-spin-button,
+                input::-webkit-inner-spin-button {
+                    -webkit-appearance: none;
+                }
+                
+                /* Table Styles */
+                table {
+                    width: 100%;
+                    border-collapse: separate;
+                    border-spacing: 0;
+                    overflow: hidden;
+                    background: white;
+                    border-radius: 12px;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                }
+                
+                th {
+                    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+                    color: white;
+                    padding: 1.2rem;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 0.8px;
+                    position: sticky;
+                    top: 0;
+                }
+                
+                td {
+                    padding: 1.2rem;
+                    border-bottom: 1px solid #f0f0f0;
+                    transition: background 0.2s ease;
+                }
+                
+                tr:hover td {
+                    background: #f8faff;
+                }
+                
+                tr:last-child td {
+                    border-bottom: none;
+                }
+                
+                
+                /* ############## button which type radious ########## */
+                   button{
+                    position: center;
+                    padding: 8px 12px;
+                    border-radius: 20px;
+                    background:transparent;
+                    color: rgb(220, 196, 196); 
+                    margin-left: 6px;
+                    font-size: 16px;
+                    border: none; 
+                   
+                
+                }
+                button:hover{
+                     color: black; 
+                     background-color:blanchedalmond; 
+                    border-bottom: 4px solid #0F52BA;
+                
+                }
+                /* .nav-btn{
+                    display: flex;
+                    align-items: center;
+                }*/
+                  /* button a{
+                    font-size: 18px;
+                    text-decoration: none;
+                    font-weight: 700;
+                }  */
+
+                
+                .btn{
+                    margin-left: 42.7%;
+                }
+                
+                button:active {
+                    transform: translateY(0);
+                }
+                
+                button:focus {
+                    outline: 2px solid var(--secondary-color);
+                    outline-offset: 2px;
+                }
+                
+                button:not(.remove-btn) {
+                    background: var(--secondary-color);
+                    color: white;
+                }
+                
+                button:not(.remove-btn):hover {
+                    background: #0088cc;
+                    /* background: red; */
+                }
+                
+                .remove-btn {
+                    background: #ff4757;
+                    color: white;
+                }
+                
+                .remove-btn:hover {
+                    background: #ff2d3b;
+                }
+                 
+
+
+                /* Validation Styles */
+                .error-border {
+                    /* border-color: #ff4757 !important; */
+                    animation: shake 0.3s ease;
+                }
+                
+                @keyframes shake {
+                    0%, 100% { transform: translateX(0); }
+                    25% { transform: translateX(5px); }
+                    75% { transform: translateX(-5px); }
+                }
+                
+                .required {
+                    /* color: #ff4757; */
+                    color: #009ffd;
+                    font-size: 0.8em;
+                    vertical-align: super;
+                }
+                
+                /* Responsive Design */
+                @media (max-width: 768px) {
+                    .form-group {
+                        flex-direction: column;
+                        align-items: stretch;
+                    }
+                
+                    input, select {
+                        width: 100%;
+                        margin-right: 0;
+                    }
+                
+                    .container {
+                        padding: 1.5rem;
+                        margin: 1rem;
+                    }
+                
+                    h1 {
+                        font-size: 2rem;
+                    }
+                }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Inventory Management</h1>
+
+        <div class="marquee-container">
+            <div class="marquee-content">
+                ✨   YOUR ONE CLICK CAN BE THE REASON FOR SOMEONE'S   ✨ <span class="HP" >HAPPINESS</span> ✨ 
+            </div>
+        </div>
+        
+
+        <div class="input-group">
+            <h2>Add New Item <span class="required"></span></h2>
+            <div class="form-group">
+                <input type="text" id="itemName" placeholder="Item Name *" class="error-border">
+                <select id="gender">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Unisex">Unisex</option>
+                </select>
+                
+                <select id="size">
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="XXL">XXL</option>
+                </select>
+                
+                <input type="number" id="stock" placeholder="Stock *" min="0" class="error-border">
+                <input type="number" id="demand" placeholder="Demand *" min="0" class="error-border">
+                
+                    <button  class="btn" onclick="addItem()">Add Item</button>
+            </div>
+        </div>
+
+        <table id="inventoryTable">
+            <thead>
+                <tr>
+                    <th>Item Name</th>
+                    <th>Gender</th>
+                    <th>Size</th>
+                    <th>Stock</th>
+                    <th>Demand</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="inventoryBody">
+                <!-- Sample Data -->
+                <tr>
+                    <td>T-Shirt</td>
+                    <td>Male</td>
+                    <td>M</td>
+                    <td>150</td>
+                    <td>200</td>
+                    <td><button class="remove-btn" onclick="removeItem(this)">Remove</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script >
+        function addItem() {
+                    // Get input values
+                    const itemName = document.getElementById('itemName').value.trim();
+                    const gender = document.getElementById('gender').value;
+                    const size = document.getElementById('size').value;
+                    const stock = document.getElementById('stock').value;
+                    const demand = document.getElementById('demand').value;
+                
+                    // Validation
+                    let isValid = true;
+                    document.querySelectorAll('.error-border').forEach(field => field.classList.remove('error-border'));
+                
+                    if (!itemName) {
+                        document.getElementById('itemName').classList.add('error-border');
+                        isValid = false;
+                    }
+                    if (!stock) {
+                        document.getElementById('stock').classList.add('error-border');
+                        isValid = false;
+                    }
+                    if (!demand) {
+                        document.getElementById('demand').classList.add('error-border');
+                        isValid = false;
+                    }
+                
+                    if (!isValid) {
+                        alert('Please fill all required fields (marked with *)');
+                        return;
+                    }
+                
+                    // Add to table
+                    const tableBody = document.getElementById('inventoryBody');
+                    const newRow = tableBody.insertRow();
+                    
+                    newRow.innerHTML = `
+                        <td>${itemName}</td>
+                        <td>${gender}</td>
+                        <td>${size}</td>
+                        <td>${stock}</td>
+                        <td>${demand}</td>
+                        <td><button class="remove-btn" onclick="removeItem(this)">Remove</button></td>
+                    `;
+                
+                    // Clear inputs
+                    document.getElementById('itemName').value = '';
+                    document.getElementById('stock').value = '';
+                    document.getElementById('demand').value = '';
+                }
+                
+                function removeItem(button) {
+                    if (confirm('Are you sure you want to remove this item?')) {
+                        const row = button.closest('tr');
+                        row.remove();
+                    }
+                }
+    </script>
+</body>
+</html>

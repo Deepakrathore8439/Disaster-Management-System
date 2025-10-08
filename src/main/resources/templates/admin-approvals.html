@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <!-- Add your styles here -->
+</head>
+<body>
+    <div class="container">
+        <h2>Pending NGO Approvals</h2>
+        <table>
+            <tr th:each="ngo : ${pendingNGOs}">
+                <td th:text="${ngo.name}"></td>
+                <td th:text="${ngo.email}"></td>
+                <td>
+                    <form th:action="@{'/admin/approve-ngo/' + ${ngo.id}}" method="post">
+                        <button type="submit">Approve</button>
+                    </form>
+                    <form th:action="@{'/admin/reject-ngo/' + ${ngo.id}}" method="post">
+                        <button type="submit">Reject</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

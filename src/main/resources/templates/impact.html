@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impacts</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./impact.css">
+
+    <style>
+
+        /* Impact Section */
+#impact-section-im {
+    position: relative;
+    width: 100%;
+    height: 50vh; /* Increased height for better visibility */
+    overflow: hidden;
+}
+
+body{
+    background: linear-gradient(to right, rgba(62, 113, 115, 0.7) 40%, rgba(184, 128, 16, .5) 100%), url('./img/grid-pattern.png');
+}
+
+/* Background Image with Animation */
+.impact-image{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+
+    /* Fixing Background Display */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* Smooth Transition */
+    animation: imageTransition 10s infinite linear;
+}
+
+/* Keyframes for Changing Images */
+@keyframes imageTransition {
+    0%   { background-image: url('./impact-img/education.webp'); }
+    33%  { background-image: url('./impact-img/environment.webp'); }
+    66%  { background-image: url('./impact-img/health-and-hygiene.webp'); }
+    100% { background-image: url('./impact-img/mass-exodus-4997232.jpg'); }
+}
+
+
+/* New Section Styling */
+#new-impact-section {
+    width: 100%;
+    background-color: #706b6b;
+    padding: 30px 0;
+    text-align: center;
+}
+
+/* Button Container */
+.button-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 80%;
+    margin: auto;
+}
+
+/* Clickable Buttons */
+.button-container a {
+    text-decoration: none;
+}
+
+.button-container button {
+    padding: 12px 24px;
+    font-size: 20px;
+    color: black;
+    background: rgb(134, 123, 123);
+    border: 2px solid #857b71;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    width: 220px;
+    box-shadow: 2px 2px 2px -2px -2px -2px;
+}
+
+/* Hover Effect */
+.button-container button:hover {
+    background: #c2712c;
+    color: white;
+}
+
+/* Responsive: Ensuring Two Rows of Four Buttons Each */
+@media (max-width: 768px) {
+    .button-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* Info Section Styling */
+#info-section {
+    width: 100%;
+    background-color: #111a22;
+    background: linear-gradient(to right, rgba(62, 113, 115, 0.7) 40%, rgba(184, 128, 16, .5) 100%), url('./img/grid-pattern.png');
+    /* background-color: #e2cece; */
+    padding: 50px 0;
+    display: flex;
+    justify-content: center;
+}
+
+/* Flex Container */
+.info-container {
+    display: flex;
+    align-items: center;
+    max-width: 100%;
+    gap: 30px;
+}
+
+/* Left Image */
+.info-image {
+    flex: 1;
+}
+
+.info-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Right Content */
+.info-content {
+    flex: 1;
+    color: white;
+    padding: 30px;
+    background-color: #1d2730;
+    border-radius: 8px;
+}
+
+.info-content h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.info-content p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* Button Styling */
+.info-button {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 16px;
+    color: white;
+    border: 2px solid white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.info-button:hover {
+    background-color: white;
+    color: black;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .info-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .info-content {
+        padding: 20px;
+    }
+}
+/* General Section Styling */
+#info-section, #education-section {
+    width: 100%;
+    /* background-color: #111a22; */
+   
+    background: linear-gradient(to right, rgba(7, 88, 91, 0.7) 40%, rgba(190, 132, 17, 0.5) 100%), url('./img/grid-pattern.png');
+    padding: 50px 0;
+    display: flex;
+    justify-content: center;
+}
+
+/* @@@@@@@@@@@@@@@@@ other tag @@@@@@@@@@@@ */
+
+#inf-section, #education-ection {
+    width: 100%;
+    background-color: #111a22;
+    padding: 50px 0;
+    display: flex;
+    justify-content: center;
+}
+/* Flex Container */
+.info-container {
+    display: flex;
+    align-items: center;
+    max-width: 90%;
+    gap: 30px;
+}
+
+/* Left Image */
+.info-image {
+    flex: 1;
+}
+
+.info-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Right Content */
+.info-content {
+    flex: 1;
+    color: white;
+    padding: 30px;
+    background-color: #1d2730;
+    border-radius: 8px;
+}
+
+.info-content h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.info-content p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* Button Styling */
+.info-button {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 16px;
+    color: white;
+    border: 2px solid white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.info-button:hover {
+    background-color: white;
+    color: black;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .info-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .info-content {
+        padding: 20px;
+    }
+}
+
+.imp    {
+     font-size: 3em;  
+     font-weight: 900;
+    color: rgb(4, 1, 12);
+    margin: auto;
+}
+    </style>
+</head>
+<body>
+    <!-- <section id="sticky-header">
+        <header>
+            <nav>
+           <div class="nav-logo"><h1>CDRC</h1></div>
+    
+           <div class="nav-link">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Initiatives</a>
+                <li><a href="./index.html">Impact</a></li>
+                <li><a href="#">Service</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+           </div>
+    
+           <div class="nav-btn">
+             <img src="./icon/icon.png" alt=""> -->
+            <!-- <button><a href="./loginpage/login.html">Log in</a></button>
+            <button><a href="./registation/reg.html">Register</a></button> -->
+            <!-- <i class="fa-solid fa-bars"></i>
+            <i class="fa-sharp fa-light fa-circle-xmark"></i> -->
+           <!-- </div>
+            </nav>
+        </header>
+    </section> --> 
+<!-- @@@@@@@@@@@@@@@@@@@@@@@@@@@ new section images are strat @@@@@@@@@@@@@@@@@@ -->
+    <!-- <section id="impact-section-im">
+        <div class="impact-image">
+        </div>
+    </section> -->
+    <!-- <section id="new-impact-section">
+        <div class="button-container">
+            <a href="water.html"><button><a href="#info-section">Water </a></button></a>
+            <a href="disaster.html"><button>Disaster (Rahat)</button></a>
+            <a href="access-infra.html"><button>Access & Infrastructure</button></a>
+            <a href="education.html"><button>Education</button></a>
+            <a href="menstrual-health.html"><button>Menstrual Health</button></a>
+            <a href="./index.html"><button>Livelihood</button></a>
+            <a href="sanitation.html"><button>Sanitation</button></a>
+            <a href="environment.html"><button>Environment</button></a>
+        </div>
+    </section> -->
+
+    <!-- @@@@@@@@@@@@@@@@@@@2 new information section @@@@@@@@@@@@@@@@ -->
+
+    <center><h1 class="imp">Impact on society</h1></center>
+    <section id="info-section">
+        <div class="info-container">
+
+            
+
+            <!-- Left Side Image -->
+            <div class="info-image">
+                <img src="/images/water.jpg" alt="Water Project">
+            </div>
+    
+            <!-- Right Side Content -->
+            <div class="info-content">
+                <h2>Water</h2>
+                <p>
+                    We believe that water has a direct connection with poverty and the well-being of rural communities.
+                    That’s why our growing work in water-stressed rural areas focuses on improving access to water for
+                    agriculture and livestock. We are targeting localized solutions by reviving already present water
+                    bodies like ponds, lakes, and check dams.
+                </p>
+                <p>
+                    We mobilize rural communities to find their own sustainable solutions using local resources and
+                    indigenous knowledge. Cleaning water bodies, constructing new access points, and rainwater harvesting
+                    are key initiatives.
+                </p>
+    
+                <!-- Clickable Button -->
+                <a href="water-details.html" class="info-button">READ MORE</a>
+            </div>
+        </div>
+    </section>
+    <section id="education-section">
+        <div class="info-container">
+            <!-- Left Side Content -->
+            <div class="info-content">
+                <h2>Education</h2>
+                <p>
+                    CDRC award-winning School to School initiative is transforming the educational landscape of rural 
+                    communities. By channeling under-utilized materials from urban schools, we empower thousands of 
+                    resource-starved village and slum schools with essential supplies.
+                </p>
+                <p>
+                    This initiative is not just about distribution but about bringing behavioral change, encouraging 
+                    students to stay in school despite financial challenges. Through collective efforts, we address 
+                    critical gaps in infrastructure, learning materials, and awareness.
+                </p>
+    
+                <!-- Clickable Button -->
+                <a href="education-details.html" class="info-button">READ MORE</a>
+            </div>
+    
+            <!-- Right Side Image -->
+            <div class="info-image">
+                <img src="/images/children-876543_1920.jpg" alt="Education Project">
+            </div>
+        </div>
+    </section>
+ <!-- @@@@@@@@@@@@@@@@@@@@@@@  Access and infrasture @@@@@@@@@@@@@ -->
+    <section id="info-section">
+        <div class="info-container">
+            <!-- Left Side Image -->
+            <div class="info-image">
+                <img src="/images/india-1723464.jpg" alt="Water Project">
+            </div>
+    
+            <!-- Right Side Content -->
+            <div class="info-content">
+                <h2>Access and Infrastructure</h2>
+                <p>
+                    We believe that water has a direct connection with poverty and the well-being of rural communities.
+                    That’s why our growing work in water-stressed rural areas focuses on improving access to water for
+                    agriculture and livestock. We are targeting localized solutions by reviving already present water
+                    bodies like ponds, lakes, and check dams.
+                </p>
+                <p>
+                    We mobilize rural communities to find their own sustainable solutions using local resources and
+                    indigenous knowledge. Cleaning water bodies, constructing new access points, and rainwater harvesting
+                    are key initiatives.
+                </p>
+    
+                <!-- Clickable Button -->
+                <a href="water-details.html" class="info-button">READ MORE</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- @@@@@@@@@@@@@@@@@@@@@@@@@ Diasater @@@@@@@@@@@@@@@@@@@@@@@@ -->
+    <section id="education-section">
+        <div class="info-container">
+            <!-- Left Side Content -->
+            <div class="info-content">
+                <h2>Disaster</h2>
+                <p>
+                    CDRC award-winning School to School initiative is transforming the educational landscape of rural 
+                    communities. By channeling under-utilized materials from urban schools, we empower thousands of 
+                    resource-starved village and slum schools with essential supplies.
+                </p>
+                <p>
+                    This initiative is not just about distribution but about bringing behavioral change, encouraging 
+                    students to stay in school despite financial challenges. Through collective efforts, we address 
+                    critical gaps in infrastructure, learning materials, and awareness.
+                </p>
+    
+                <!-- Clickable Button -->
+                <a href="education-details.html" class="info-button">READ MORE</a>
+            </div>
+    
+            <!-- Right Side Image -->
+            <div class="info-image">
+                <img src="/images/mass-exodus-4997232.jpg" alt="Education Project">
+            </div>
+        </div>
+    </section>
+
+    <!-- @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ health mental @@@@@@@@@@@@@@@@@@@@@ -->
+
+    <section id="info-section">
+        <div class="info-container">
+            <!-- Left Side Image -->
+            <div class="info-image">
+                <img src="/images/health-and-hygiene.webp" alt="Water Project">
+            </div>
+    
+            <!-- Right Side Content -->
+            <div class="info-content">
+                <h2>Health</h2>
+                <p>
+                    We believe that water has a direct connection with poverty and the well-being of rural communities.
+                    That’s why our growing work in water-stressed rural areas focuses on improving access to water for
+                    agriculture and livestock. We are targeting localized solutions by reviving already present water
+                    bodies like ponds, lakes, and check dams.
+                </p>
+                <p>
+                    We mobilize rural communities to find their own sustainable solutions using local resources and
+                    indigenous knowledge. Cleaning water bodies, constructing new access points, and rainwater harvesting
+                    are key initiatives.
+                </p>
+    
+                <!-- Clickable Button -->
+                <a href="water-details.html" class="info-button">READ MORE</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- @@@@@@@@@@@@@@@@@@@@ lovely hood @@@@@@@@@@@@@@@@@@@@ -->
+    <section id="education-section">
+        <div class="info-container">
+            <!-- Left Side Content -->
+            <div class="info-content">
+                <h2>LoveliHood</h2>
+                <p>
+                    CDRC award-winning School to School initiative is transforming the educational landscape of rural 
+                    communities. By channeling under-utilized materials from urban schools, we empower thousands of 
+                    resource-starved village and slum schools with essential supplies.
+                </p>
+                <p>
+                    This initiative is not just about distribution but about bringing behavioral change, encouraging 
+                    students to stay in school despite financial challenges. Through collective efforts, we address 
+                    critical gaps in infrastructure, learning materials, and awareness.
+                </p>
+    
+                <!-- Clickable Button -->
+                <a href="education-details.html" class="info-button">READ MORE</a>
+            </div>
+    
+            <!-- Right Side Image -->
+            <div class="info-image">
+                <img src="/images/woman-6173219.jpg" alt="Education Project">
+            </div>
+        </div>
+    </section>
+<!-- @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ senitation ##################### -->
+
+  
+<section id="info-section">
+    <div class="info-container">
+        <!-- Left Side Image -->
+        <div class="info-image">
+            <img src="/images/public-tap-5033262.jpg" alt="Water Project">
+        </div>
+
+        <!-- Right Side Content -->
+        <div class="info-content">
+            <h2>Sanitation</h2>
+            <p>
+                We believe that water has a direct connection with poverty and the well-being of rural communities.
+                That’s why our growing work in water-stressed rural areas focuses on improving access to water for
+                agriculture and livestock. We are targeting localized solutions by reviving already present water
+                bodies like ponds, lakes, and check dams.
+            </p>
+            <p>
+                We mobilize rural communities to find their own sustainable solutions using local resources and
+                indigenous knowledge. Cleaning water bodies, constructing new access points, and rainwater harvesting
+                are key initiatives.
+            </p>
+
+            <!-- Clickable Button -->
+            <a href="water-details.html" class="info-button">READ MORE</a>
+        </div>
+    </div>
+</section>
+
+<!-- @@@@@@@@@@@@@@@@@@@@@@@@@@@ Enviroment @@@@@@@@@@@@@@@@@@@@@@@@ -->
+<section id="education-section">
+    <div class="info-container">
+        <!-- Left Side Content -->
+        <div class="info-content">
+            <h2>Enviroment</h2>
+            <p>
+                CDRC award-winning School to School initiative is transforming the educational landscape of rural 
+                communities. By channeling under-utilized materials from urban schools, we empower thousands of 
+                resource-starved village and slum schools with essential supplies.
+            </p>
+            <p>
+                This initiative is not just about distribution but about bringing behavioral change, encouraging 
+                students to stay in school despite financial challenges. Through collective efforts, we address 
+                critical gaps in infrastructure, learning materials, and awareness.
+            </p>
+
+            <!-- Clickable Button -->
+            <a href="education-details.html" class="info-button">READ MORE</a>
+        </div>
+
+        <!-- Right Side Image -->
+        <div class="info-image">
+            <img src="/images/environment.webp" alt="Education Project">
+        </div>
+    </div>
+</section>
+
+
+ <!-- @@@@@@@@@@ start a footer section @@@@@@@@@@@@@? -->
+ <!-- <footer class="footer">
+    <div class="footer-container">
+        < Clickable Logo -->
+        <!-- <div class="footer-logo">
+            <a href="index.html">
+                <img src="logo.png" alt="CDRCE Logo">
+            </a>
+        </div>
+
+         Navigation Links -->
+        <!-- <div class="footer-links">
+            <a href="#Home">Home</a>
+            <a href="#">About Us</a>
+            <a href="#">Our Mission</a>
+            <a href="#">Get Involved</a>
+            <a href="#">Contact</a>
+        </div> -->
+
+        <!-- Social Media Links -->
+        <!-- <div class="footer-social">
+            <a href="https://facebook.com" target="_blank"><img src="facebook.png" alt="Facebook"></a>
+            <a href="https://twitter.com" target="_blank"><img src="twitter.png" alt="Twitter"></a>
+            <a href="https://instagram.com" target="_blank"><img src="instagram.png" alt="Instagram"></a>
+            <a href="https://linkedin.com" target="_blank"><img src="linkedin.png" alt="LinkedIn"></a>
+        </div> -->
+
+        <!-- Copyright -->
+        <!-- <div class="footer-bottom">
+            <p>&copy; 2025 CDRCE. All Rights Reserved.</p>
+        </div>
+    </div> -->
+<!-- </footer> --
+<!--  -->
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+    const slider = document.querySelector(".slider");
+    const images = document.querySelectorAll(".slider img");
+    let index = 0; 
+    const totalImages = images.length;
+    const intervalTime = 5000; // 5 seconds
+
+    function slideImages() {
+        index++;
+        if (index >= totalImages) {
+            index = 0; // Loop back to the first image
+        }
+        slider.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    // Auto slide every 5 seconds
+    setInterval(slideImages, intervalTime);
+});
+
+</script>
+</body>
+</html> 

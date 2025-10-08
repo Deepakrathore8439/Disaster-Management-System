@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <!-- Add your styles here -->
+</head>
+<body>
+    <div th:replace="fragments/header :: header"></div>
+    
+    <div class="dashboard">
+        <h1>Welcome, <span th:text="${session.ngo.name}"></span></h1>
+        <p>Focus Area: <span th:text="${session.ngo.focusArea}"></span></p>
+        <!-- NGO-specific content here -->
+    </div>
+</body>
+</html>

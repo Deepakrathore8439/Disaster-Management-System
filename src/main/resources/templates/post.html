@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Service Board</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+    --primary-color: #4a6fa5;
+    --secondary-color: #166088;
+    --accent-color: #4fc3f7;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(to right, rgb(102, 136, 135) 30%, rgba(254, 250, 242, 0) 100%), url('./img/grid-pattern.png');
+    background-color: var(--secondary-color);
+    padding: 0;
+    margin: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    width: 100%;
+}
+
+.header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+}
+
+.header h1 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-bottom: 10px;
+}
+
+.header p {
+    font-size: clamp(1rem, 2vw, 1.1rem);
+    opacity: 0.9;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.request-form {
+    background-color: white;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: 100%;
+}
+
+.form-title {
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    margin-bottom: 20px;
+    color: var(--secondary-color);
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-control:focus {
+    border-color: var(--accent-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(79, 195, 247, 0.2);
+}
+
+textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.btn:hover {
+    background-color: var(--secondary-color);
+}
+
+.requests-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.request-card {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    min-height: 300px;
+}
+
+.request-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.request-header {
+    padding: 15px;
+    background-color: var(--light-color);
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.request-title {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight: 500;
+    color: var(--dark-color);
+    margin: 0;
+    word-break: break-word;
+}
+
+.request-status {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-left: 10px;
+}
+
+.status-pending {
+    background-color: var(--warning-color);
+    color: #333;
+}
+
+.status-approved {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.request-body {
+    padding: 15px;
+    flex-grow: 1;
+}
+
+.request-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: #666;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.request-description {
+    margin-bottom: 15px;
+    color: #555;
+    word-break: break-word;
+}
+
+.request-footer {
+    padding: 15px;
+    background-color: var(--light-color);
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.request-user {
+    display: flex;
+    align-items: center;
+    max-width: 70%;
+}
+
+.user-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.user-name {
+    font-weight: 500;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.request-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: color 0.3s;
+    padding: 5px;
+}
+
+.action-btn:hover {
+    color: var(--secondary-color);
+}
+
+.comment-section {
+    display: none;
+    padding: 15px;
+    border-top: 1px solid #eee;
+}
+
+.comment {
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.comment:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.comment-user {
+    font-weight: 500;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.comment-text {
+    font-size: 0.9rem;
+    color: #555;
+    word-break: break-word;
+}
+
+.comment-form {
+    margin-top: 15px;
+}
+
+.comment-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.no-requests {
+    text-align: center;
+    padding: 40px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    grid-column: 1 / -1;
+}
+
+.filter-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-label {
+    font-weight: 500;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+.filter-select {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: white;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+.search-box {
+    flex-grow: 1;
+    min-width: 200px;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+@media (max-width: 600px) {
+    .requests-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .filter-bar {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .filter-group {
+        width: 100%;
+    }
+    
+    .search-box {
+        width: 100%;
+    }
+    
+    .request-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .request-status {
+        margin-left: 0;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>Community Service Board</h1>
+            <p>Connect with NGOs and community members to request and provide services. All requests are reviewed by our admin team.</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="request-form">
+            <h2 class="form-title">Create New Request</h2>
+            <form id="newRequestForm">
+                <div class="form-group">
+                    <label for="requestTitle">Title</label>
+                    <input type="text" id="requestTitle" class="form-control" placeholder="Brief title of your request" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="requestType">Request Type</label>
+                    <select id="requestType" class="form-control" required>
+                        <option value="">Select type</option>
+                        <option value="volunteer">Volunteer Needed</option>
+                        <option value="donation">Donation Request</option>
+                        <option value="service">Service Needed</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="requestDescription">Description</label>
+                    <textarea id="requestDescription" class="form-control" placeholder="Provide detailed information about your request..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="requestLocation">Location</label>
+                    <input type="text" id="requestLocation" class="form-control" placeholder="City or area where help is needed" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="userType">You are</label>
+                    <select id="userType" class="form-control" required>
+                        <option value="">Select</option>
+                        <option value="individual">Individual</option>
+                        <option value="ngo">NGO Representative</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn">Submit Request</button>
+            </form>
+        </div>
+        
+        <div class="filter-bar">
+            <div class="filter-group">
+                <span class="filter-label">Filter:</span>
+                <select class="filter-select" id="filterType">
+                    <option value="all">All Types</option>
+                    <option value="volunteer">Volunteer Needed</option>
+                    <option value="donation">Donation Request</option>
+                    <option value="service">Service Needed</option>
+                    <option value="other">Other</option>
+                </select>
+                
+                <select class="filter-select" id="filterStatus">
+                    <option value="all">All Statuses</option>
+                    <option value="approved">Approved</option>
+                    <option value="pending">Pending</option>
+                </select>
+            </div>
+            
+            <input type="text" class="search-box" placeholder="Search requests..." id="searchRequests">
+        </div>
+        
+        <div class="requests-container" id="requestsContainer">
+            <div class="no-requests">
+                <h3>No requests yet</h3>
+                <p>Be the first to create a request</p>
+            </div>
+        </div>
+    </div>
+
+    <script >
+        
+        const requestsContainer = document.getElementById('requestsContainer');
+const newRequestForm = document.getElementById('newRequestForm');
+const filterType = document.getElementById('filterType');
+const filterStatus = document.getElementById('filterStatus');
+const searchInput = document.getElementById('searchRequests');
+
+// Store requests in memory (in a real app, this would be from a database)
+let requests = [];
+
+// Render requests
+function renderRequests() {
+    const typeFilter = filterType.value;
+    const statusFilter = filterStatus.value;
+    const searchTerm = searchInput.value.toLowerCase();
+    
+    let filtered = requests.filter(request => {
+        const matchesType = typeFilter === 'all' || request.type === typeFilter;
+        const matchesStatus = statusFilter === 'all' || request.status === statusFilter;
+        const matchesSearch = request.title.toLowerCase().includes(searchTerm) || 
+                            request.description.toLowerCase().includes(searchTerm) ||
+                            request.location.toLowerCase().includes(searchTerm);
+        
+        return matchesType && matchesStatus && matchesSearch;
+    });
+    
+    if (filtered.length === 0) {
+        requestsContainer.innerHTML = `
+            <div class="no-requests">
+                <h3>No requests found</h3>
+                <p>Try different filters or create a new request</p>
+            </div>
+        `;
+        return;
+    }
+
+    requestsContainer.innerHTML = '';
+    
+    filtered.forEach(request => {
+        const statusClass = `status-${request.status}`;
+        const statusText = request.status.charAt(0).toUpperCase() + request.status.slice(1);
+        const userInitial = request.user.name.charAt(0).toUpperCase();
+        const typeText = getTypeText(request.type);
+        const dateText = formatDate(request.date);
+        
+        const requestCard = document.createElement('div');
+        requestCard.className = 'request-card';
+        requestCard.innerHTML = `
+            <div class="request-header">
+                <h3 class="request-title">${request.title}</h3>
+                <span class="request-status ${statusClass}">${statusText}</span>
+            </div>
+            <div class="request-body">
+                <div class="request-meta">
+                    <span><i class="fas fa-tag"></i> ${typeText}</span>
+                    <span><i class="fas fa-map-marker-alt"></i> ${request.location}</span>
+                    <span><i class="fas fa-calendar-alt"></i> ${dateText}</span>
+                </div>
+                <div class="request-description">${request.description}</div>
+            </div>
+            <div class="request-footer">
+                <div class="request-user">
+                    <div class="user-avatar">${userInitial}</div>
+                    <div class="user-name">${request.user.name}</div>
+                </div>
+                <div class="request-actions">
+                    <button class="action-btn" onclick="toggleComments('${request.id}')">
+                        <i class="fas fa-comment"></i> ${request.comments?.length || 0}
+                    </button>
+                </div>
+            </div>
+            <div class="comment-section" id="comments-${request.id}" style="display: none;">
+                ${request.comments?.length > 0 ? 
+                    request.comments.map(comment => `
+                        <div class="comment">
+                            <div class="comment-user">${comment.user}</div>
+                            <div class="comment-text">${comment.text}</div>
+                        </div>
+                    `).join('') : '<p>No comments yet</p>'}
+                <div class="comment-form">
+                    <input type="text" class="comment-input" placeholder="Add a comment..." id="comment-input-${request.id}">
+                    <button class="btn" onclick="addComment('${request.id}')">Post</button>
+                </div>
+            </div>
+        `;
+        
+        requestsContainer.appendChild(requestCard);
+    });
+}
+
+// Helper function to get type text
+function getTypeText(type) {
+    const types = {
+        'volunteer': 'Volunteer Needed',
+        'donation': 'Donation Request',
+        'service': 'Service Needed',
+        'other': 'Other Request'
+    };
+    return types[type] || type;
+}
+
+// Format date
+function formatDate(dateString) {
+    const options = { year: 'numeric', month: 'short', day: 'numeric' };
+    return new Date(dateString).toLocaleDateString(undefined, options);
+}
+
+// Toggle comments visibility
+window.toggleComments = function(requestId) {
+    const commentsSection = document.getElementById(`comments-${requestId}`);
+    if (commentsSection.style.display === 'none') {
+        commentsSection.style.display = 'block';
+    } else {
+        commentsSection.style.display = 'none';
+    }
+}
+
+// Add comment
+window.addComment = function(requestId) {
+    const commentInput = document.getElementById(`comment-input-${requestId}`);
+    const commentText = commentInput.value.trim();
+    
+    if (commentText) {
+        const request = requests.find(r => r.id === requestId);
+        if (request) {
+            if (!request.comments) {
+                request.comments = [];
+            }
+            
+            // In a real app, you would know the current user's name
+            const userName = "You"; // This would come from user authentication
+            
+            request.comments.push({
+                user: userName,
+                text: commentText
+            });
+            
+            commentInput.value = '';
+            renderRequests();
+            toggleComments(requestId); // Keep comments open after adding
+        }
+    }
+}
+
+// Form submission
+newRequestForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const title = document.getElementById('requestTitle').value.trim();
+    const type = document.getElementById('requestType').value;
+    const description = document.getElementById('requestDescription').value.trim();
+    const location = document.getElementById('requestLocation').value.trim();
+    const userType = document.getElementById('userType').value;
+    
+    if (title && type && description && location && userType) {
+        const newRequest = {
+            id: Date.now().toString(),
+            title: title,
+            type: type,
+            description: description,
+            location: location,
+            user: {
+                name: userType === 'ngo' ? 'Your NGO' : 'You',
+                type: userType
+            },
+            status: 'pending', // All new requests start as pending
+            date: new Date().toISOString(),
+            comments: []
+        };
+        
+        requests.unshift(newRequest); // Add to beginning of array
+        renderRequests();
+        newRequestForm.reset();
+        
+        // Scroll to show the new request
+        setTimeout(() => {
+            requestsContainer.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+    }
+});
+
+// Event listeners for filtering
+filterType.addEventListener('change', renderRequests);
+filterStatus.addEventListener('change', renderRequests);
+searchInput.addEventListener('input', renderRequests);
+
+// Initial render
+renderRequests();
+    </script>
+</body>
+</html>

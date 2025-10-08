@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Our Initiatives | NGO Connect Platform</title>
+    <style>
+        /* === BASE STYLES === */
+       
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+    --primary: #4361ee;
+    --secondary: #3a86ff;
+    --emergency: #ef233c;
+    --dark: #2b2d42;
+    --light: #edf2f4;
+    --success: #4cc9f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    /* background: linear-gradient(to right, rgb(71, 111, 110) 60%,rgba(71, 62, 44, 0) 100%), url('./img/grid-pattern.png'); */
+    background-color:#4cc9f0;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* === INITIATIVES HERO === */
+.initiatives-hero {
+    /* background: linear-gradient(135deg, var(--primary), var(--secondary)); */
+    background: linear-gradient(to right, rgb(102, 136, 135) 30%, rgba(254, 250, 242, 0) 100%), url('./img/grid-pattern.png');
+    color: white;
+    padding:0;
+    text-align: center;
+    border-radius: 0 0 20px 20px;
+    margin-bottom: 3rem;
+    margin: 0;
+}
+
+.initiatives-hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.initiatives-hero p {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+/* === HOW IT WORKS SECTION === */
+.how-it-works {
+    margin-bottom: 4rem;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--dark);
+    position: relative;
+}
+
+.section-title:after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--primary);
+    margin: 1rem auto;
+    border-radius: 2px;
+}
+
+.workflow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.work-step {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+
+.work-step:hover {
+    transform: translateY(-5px);
+}
+
+.step-number {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.work-step h3 {
+    color: var(--dark);
+    margin-bottom: 1rem;
+}
+
+/* === INITIATIVE DETAILS === */
+.initiative-details {
+    margin-bottom: 4rem;
+}
+
+.initiative-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+}
+
+.initiative-info {
+    padding: 2rem;
+}
+
+.initiative-info h3 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.initiative-info ul {
+    margin: 1rem 0 1.5rem 1.5rem;
+}
+
+.initiative-info li {
+    margin-bottom: 0.5rem;
+}
+
+.initiative-image {
+    background-size: cover;
+    background-position: center;
+    min-height: 300px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.stat-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: var(--dark);
+    font-size: 0.9rem;
+}
+
+/* === RESPONSIVE DESIGN === */
+@media (max-width: 768px) {
+    .initiative-card {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .initiative-image {
+        min-height: 200px;
+        order: -1;
+    }
+}
+
+
+#sticky-header {
+    position: sticky;
+    top: 0;
+    background-color:var(--bg-color);
+    padding: 10px;
+     z-index: 4;  
+}
+
+header{
+    width: 100%;
+    height: 60px;
+    background: linear-gradient(to right, rgb(102, 136, 135) 30%, rgba(254, 250, 242, 0) 100%), url('./img/grid-pattern.png');
+    background-color: #172b3c;
+    display: flex;
+    align-items: center;
+    /* border: 2px solid green; */
+    
+}
+
+nav{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+    margin: 0 auto;   
+     /* border: 2px solid green; */
+}
+h1{
+    font-size: 32px;
+    color: black;   
+}
+
+h1 img{
+    width: 60px;
+    height: 60px;
+    background: transparent;
+}
+
+.nav-link li{
+    display: inline-block;
+    list-style: none;
+    margin: 0 16px;
+    /* border: 2px solid blue; */ 
+}
+.nav-link li a {
+    text-decoration: none;
+    font-size: 20px;
+    color: rgb(0, 0, 0);
+    font-family: "Roboto", sans-serif;
+    font-weight: 600;
+    /* border: 2px solid rgb(251, 85, 165); */  
+}
+ .nav-link li a:hover{
+    color: navy;
+    border-radius: 25px solid #0F52BA;
+ } 
+/* ############## button which type radious ########## */
+button{
+    padding: 8px 12px;
+    border-radius: 20px;
+    background:transparent;
+    /* color: rgb(220, 196, 196); */
+    margin-left: 6px;
+    font-size: 16px;
+    border: none;
+}
+button:hover{
+     color: black; 
+     background-color: rgb(247, 247, 245); 
+    border-bottom: 4px solid #0F52BA;
+}
+.nav-btn{
+    display: flex;
+    align-items: center;
+   
+}
+
+.nav-btn a{
+    color: blue;
+}
+.nav-btn button a{
+    font-size: 18px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+
+
+.nav-logo img{
+                width: 30px;
+                height: 30px;
+                margin: 5px;
+                padding: 0;
+                display: block;
+                position: absolute;
+                left: 20px;
+                top: 20px;
+  }
+  .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            
+            font-weight: 900;
+            padding: 10px 0;
+            white-space: nowrap;
+        }
+        
+        .marquee-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 40s linear infinite;
+            color: white;
+        }
+        
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="initiatives-hero">
+        <div class="container">
+            <h1>Our Initiatives in Action</h1>
+            <p>Connecting NGOs, volunteers, and donors to deliver impactful solutions during crises and beyond through our innovative platform</p>
+        </div>
+    </section>
+    
+    <div class="container">
+        <!-- How It Works -->
+        <section class="how-it-works">
+            <h2 class="section-title">How Our Platform Works</h2>
+            <div class="workflow">
+                <div class="work-step">
+                    <div class="step-number">1</div>
+                    <h3>Crisis Identification</h3>
+                    <p>Our AI-powered system and NGO partners identify emerging crises in real-time, triggering rapid response protocols.</p>
+                </div>
+                <div class="work-step">
+                    <div class="step-number">2</div>
+                    <h3>Resource Matching</h3>
+                    <p>The platform automatically matches needs with available resources (funds, supplies, volunteers) using geolocation and skills mapping.</p>
+                </div>
+                <div class="work-step">
+                    <div class="step-number">3</div>
+                    <h3>Coordinated Action</h3>
+                    <p>Registered NGOs receive alerts and can claim tasks, while donors see verified opportunities to support.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Initiative Details -->
+        <section class="initiative-details">
+            <h2 class="section-title">Key Initiatives</h2>
+            
+            <!-- Pandemic Response -->
+            <div class="initiative-card">
+                <div class="initiative-info">
+                    <h3><i class="fas fa-virus" style="color: var(--emergency);"></i> Pandemic Response Network</h3>
+                    <p>Our integrated system for health crises combines:</p>
+                    <ul>
+                        <li>Real-time outbreak tracking with WHO/CDC data</li>
+                        <li>Medical supply chain optimization</li>
+                        <li>Telehealth coordination for remote areas</li>
+                        <li>Vaccine distribution logistics</li>
+                    </ul>
+                    <a href="#" style="color: var(--primary); font-weight: 500;">See active pandemic responses →</a>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">142</div>
+                            <div class="stat-label">Health NGOs Connected</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">1.2M</div>
+                            <div class="stat-label">Vaccines Facilitated</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">Crisis Monitoring</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">78</div>
+                            <div class="stat-label">Countries Served</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="initiative-image" style="background-image: url('../login/p3.jpeg');"></div>
+            </div>
+            
+            <!-- Disaster Relief -->
+            <div class="initiative-card">
+                <div class="initiative-image" style="background-image: url('../login/p4.jpeg');"></div>
+                <div class="initiative-info">
+                    <h3><i class="fas fa-house-damage" style="color: var(--emergency);"></i> Disaster Relief Coordination</h3>
+                    <p>When disasters strike, we activate:</p>
+                    <ul>
+                        <li>Automated damage assessment tools</li>
+                        <li>Crowdsourced rescue requests</li>
+                        <li>Supply chain prioritization</li>
+                        <li>Shelter management systems</li>
+                    </ul>
+                    <a href="#" style="color: var(--primary); font-weight: 500;">View current disaster responses →</a>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">48h</div>
+                            <div class="stat-label">Avg. Response Time</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">3.4M</div>
+                            <div class="stat-label">Meals Distributed</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">9,200+</div>
+                            <div class="stat-label">Trained Responders</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">92%</div>
+                            <div class="stat-label">Funds Direct to Aid</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Community Resilience -->
+            <div class="initiative-card">
+                <div class="initiative-info">
+                    <h3><i class="fas fa-hands-helping" style="color: var(--success);"></i> Community Resilience Programs</h3>
+                    <p>Long-term sustainable development:</p>
+                    <ul>
+                        <li>Disaster preparedness training</li>
+                        <li>Local capacity building</li>
+                        <li>Economic recovery grants</li>
+                        <li>Mental health support networks</li>
+                    </ul>
+                    <a href="#" style="color: var(--primary); font-weight: 500;">Explore community programs →</a>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">640</div>
+                            <div class="stat-label">Communities Engaged</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">82%</div>
+                            <div class="stat-label">Retention Rate</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">1:14</div>
+                            <div class="stat-label">ROI for Donors</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">5Y</div>
+                            <div class="stat-label">Avg. Program Length</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="initiative-image" style="background-image: url('../login/p8.jpeg');"></div>
+            </div>
+        </section>
+        
+        <!-- Technology Behind -->
+        <section class="how-it-works">
+            <h2 class="section-title">Our Technology Stack</h2>
+            <div class="workflow">
+                <div class="work-step">
+                    <i class="fas fa-map-marked-alt" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                    <h3>Real-Time GIS Mapping</h3>
+                    <p>Interactive maps showing crisis locations, resource distribution, and NGO operations with live data feeds.</p>
+                </div>
+                <div class="work-step">
+                    <i class="fas fa-robot" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                    <h3>AI Needs Prediction</h3>
+                    <p>Machine learning models forecast resource requirements based on historical data and current trends.</p>
+                </div>
+                <div class="work-step">
+                    <i class="fas fa-shield-alt" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                    <h3>Blockchain Verification</h3>
+                    <p>Secure, transparent donation tracking and supply chain verification to ensure accountability.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

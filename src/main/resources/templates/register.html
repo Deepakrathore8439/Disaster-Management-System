@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="reg.css">
+</head>
+<body>
+    <div class="registration-container">
+        <div class="form-tabs">
+            <button class="tab-btn active" id="userTab">User</button>
+            <button class="tab-btn" id="ngoTab">NGO</button>
+        </div>
+        
+        <div class="form-container">
+            <!-- User Registration Form -->
+            <form id="userForm" class="registration-form active-form">
+                <h2 class="form-title">User Registration</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" placeholder="Enter your address" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="pincode">Pin Code</label>
+                        <input type="text" id="pincode" placeholder="Enter pin code" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mobile">Mobile No.</label>
+                        <input type="tel" id="mobile" placeholder="Enter mobile number" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nationality">Nationality</label>
+                        <input type="text" id="nationality" placeholder="Enter nationality" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Create password (min 6 characters)" required>
+                </div>
+                
+                <button type="submit" class="submit-btn">Sign Up</button>
+            </form>
+            
+            <!-- NGO Registration Form -->
+            <form id="ngoForm" class="registration-form">
+                <h2 class="form-title">NGO Registration</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ngoName">NGO Name</label>
+                        <input type="text" id="ngoName" placeholder="Enter NGO name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registrationNo">Registration No.</label>
+                        <input type="text" id="registrationNo" placeholder="Enter registration number" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="establishmentDate">Establishment Date</label>
+                        <input type="date" id="establishmentDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ngoFocus">Focus Area</label>
+                        <input type="text" id="ngoFocus" placeholder="Education, Health, etc." required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="ngoAddress">Address</label>
+                    <input type="text" id="ngoAddress" placeholder="Enter NGO address" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ngoPincode">Pin Code</label>
+                        <input type="text" id="ngoPincode" placeholder="Enter pin code" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ngoContact">Contact No.</label>
+                        <input type="tel" id="ngoContact" placeholder="Enter contact number" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="ngoEmail">Email</label>
+                    <input type="email" id="ngoEmail" placeholder="Enter NGO email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="ngoPassword">Password</label>
+                    <input type="password" id="ngoPassword" placeholder="Create password (min 6 characters)" required>
+                </div>
+                
+                <button type="submit" class="submit-btn">Register NGO</button>
+            </form>
+        </div>
+        
+        <p id="message" class="error-message"></p>
+    </div>
+
+    <script>
+		document.addEventListener('DOMContentLoaded', function() {
+		    // DOM Elements
+		    const userTab = document.getElementById('userTab');
+		    const ngoTab = document.getElementById('ngoTab');
+		    const userForm = document.getElementById('userForm');
+		    const ngoForm = document.getElementById('ngoForm');
+		    const messageEl = document.getElementById('message');
+
+		    // Tab switching functionality
+		    userTab.addEventListener('click', function() {
+		        userTab.classList.add('active');
+		        ngoTab.classList.remove('active');
+		        userForm.classList.add('active-form');
+		        ngoForm.classList.remove('active-form');
+		    });
+
+		    ngoTab.addEventListener('click', function() {
+		        ngoTab.classList.add('active');
+		        userTab.classList.remove('active');
+		        ngoForm.classList.add('active-form');
+		        userForm.classList.remove('active-form');
+		    });
+
+		    // User Form Submission
+		    userForm.addEventListener('submit', async function(e) {
+		        e.preventDefault();
+		        
+		        // Get form values
+		        const formData = {
+		            name: document.getElementById('name').value,
+		            dob: document.getElementById('dob').value,
+		            address: document.getElementById('address').value,
+		            pincode: document.getElementById('pincode').value,
+		            mobile: document.getElementById('mobile').value,
+		            email: document.getElementById('email').value,
+		            nationality: document.getElementById('nationality').value,
+		            password: document.getElementById('password').value
+		        };
+
+		        // Validate
+		        if (!validateUserForm(formData)) return;
+
+		        // Submit to server
+		        await submitForm('/api/register/user', formData);
+		    });
+
+		    // NGO Form Submission
+		    ngoForm.addEventListener('submit', async function(e) {
+		        e.preventDefault();
+		        
+		        // Get form values
+		        const formData = {
+		            name: document.getElementById('ngoName').value,
+		            registrationNo: document.getElementById('registrationNo').value,
+		            establishmentDate: document.getElementById('establishmentDate').value,
+		            address: document.getElementById('ngoAddress').value,
+		            pincode: document.getElementById('ngoPincode').value,
+		            contact: document.getElementById('ngoContact').value,
+		            email: document.getElementById('ngoEmail').value,
+		            focusArea: document.getElementById('ngoFocus').value,
+		            password: document.getElementById('ngoPassword').value
+		        };
+
+		        // Validate
+		        if (!validateNGOForm(formData)) return;
+
+		        // Submit to server
+		        await submitForm('/api/register/ngo', formData);
+		    });
+
+		    // Validation Functions
+		    function validateUserForm(data) {
+		        messageEl.textContent = '';
+		        
+		        if (!data.name || data.name.length < 3) {
+		            showError('Name must be at least 3 characters');
+		            return false;
+		        }
+
+		        if (!data.dob) {
+		            showError('Date of birth is required');
+		            return false;
+		        }
+
+		        if (!/^[0-9]{10}$/.test(data.mobile)) {
+		            showError('Enter a valid 10-digit mobile number');
+		            return false;
+		        }
+
+		        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) {
+		            showError('Enter a valid email address');
+		            return false;
+		        }
+
+		        if (data.password.length < 6) {
+		            showError('Password must be at least 6 characters');
+		            return false;
+		        }
+
+		        return true;
+		    }
+
+		    function validateNGOForm(data) {
+		        messageEl.textContent = '';
+		        
+		        if (!data.name || data.name.length < 3) {
+		            showError('NGO name must be at least 3 characters');
+		            return false;
+		        }
+
+		        if (!data.registrationNo) {
+		            showError('Registration number is required');
+		            return false;
+		        }
+
+		        if (!/^[0-9]{10}$/.test(data.contact)) {
+		            showError('Enter a valid 10-digit contact number');
+		            return false;
+		        }
+
+		        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) {
+		            showError('Enter a valid email address');
+		            return false;
+		        }
+
+		        if (data.password.length < 6) {
+		            showError('Password must be at least 6 characters');
+		            return false;
+		        }
+
+		        return true;
+		    }
+
+		    // Form Submission Function
+		    async function submitForm(url, data) {
+		        try {
+		            const response = await fetch(url, {
+		                method: 'POST',
+		                headers: {
+		                    'Content-Type': 'application/json',
+		                },
+		                body: JSON.stringify(data)
+		            });
+
+		            const result = await response.json();
+
+		            if (response.ok) {
+		                showSuccess('Registration successful!');
+		                resetForm(response.url.includes('user') ? userForm : ngoForm);
+		            } else {
+		                showError(result.message || 'Registration failed');
+		            }
+		        } catch (error) {
+		            showError('Network error. Please try again.');
+		        }
+		    }
+
+		    // Helper Functions
+		    function showError(message) {
+		        messageEl.textContent = message;
+		        messageEl.style.color = 'var(--error-color)';
+		        
+		        // Create error popup
+		        const popup = document.createElement('div');
+		        popup.style.position = 'fixed';
+		        popup.style.top = '20px';
+		        popup.style.right = '20px';
+		        popup.style.padding = '15px 20px';
+		        popup.style.borderRadius = '5px';
+		        popup.style.backgroundColor = 'var(--error-color)';
+		        popup.style.color = 'white';
+		        popup.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+		        popup.style.zIndex = '1000';
+		        popup.style.animation = 'slideIn 0.3s';
+		        popup.innerHTML = `<p>${message}</p>`;
+		        
+		        document.body.appendChild(popup);
+		        setTimeout(() => popup.remove(), 3000);
+		    }
+
+		    function showSuccess(message) {
+		        messageEl.textContent = '';
+		        
+		        // Create success popup
+		        const popup = document.createElement('div');
+		        popup.style.position = 'fixed';
+		        popup.style.top = '20px';
+		        popup.style.right = '20px';
+		        popup.style.padding = '15px 20px';
+		        popup.style.borderRadius = '5px';
+		        popup.style.backgroundColor = 'var(--success-color)';
+		        popup.style.color = 'white';
+		        popup.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+		        popup.style.zIndex = '1000';
+		        popup.style.animation = 'slideIn 0.3s';
+		        popup.innerHTML = `<p>✓ ${message}</p>`;
+		        
+		        document.body.appendChild(popup);
+		        setTimeout(() => popup.remove(), 3000);
+		    }
+
+		    function resetForm(form) {
+		        form.reset();
+		    }
+
+		    // Add animation style dynamically
+		    const style = document.createElement('style');
+		    style.textContent = `
+		        @keyframes slideIn {
+		            from { transform: translateX(100%); opacity: 0; }
+		            to { transform: translateX(0); opacity: 1; }
+		        }
+		    `;
+		    document.head.appendChild(style);
+		});
+	</script>
+</body>
+</html>

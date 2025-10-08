@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <!-- Add your styles here -->
+</head>
+<body>
+    <div class="container">
+        <h2>NGO Registration</h2>
+        <form th:action="@{/ngo/register}" th:object="${ngo}" method="post">
+            <!-- NGO registration fields -->
+            <div class="form-group">
+                <label>NGO Name</label>
+                <input type="text" th:field="*{name}" required>
+            </div>
+            <!-- Add all other fields similarly -->
+            <button type="submit">Register</button>
+        </form>
+    </div>
+</body>
+</html>
